@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ product.name }}</title></head>
+<body>
+<h1>{{ product.name }}</h1>
+<p>SKU: {{ product.sku }}</p>
+<p>Stock: {{ product.stock_quantity }} (min: {{ product.min_stock }})</p>
+<p>Supplier: {% if product.supplier %}{{ product.supplier.name }}{% else %}None{% endif %}</p>
+<h2>Movements</h2>
+<ul>
+{% for m in movements %}
+<li>{{ m.created_at }} - {{ m.movement_type }} - {{ m.quantity }}</li>
+{% empty %}
+<li>No movements.</li>
+{% endfor %}
+</ul>
+</body>
+</html>

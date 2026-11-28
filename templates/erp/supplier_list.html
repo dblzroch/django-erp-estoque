@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Suppliers</title></head>
+<body>
+<h1>Suppliers</h1>
+<ul>
+{% for s in suppliers %}
+<li>{{ s.name }} - {{ s.phone }} - {{ s.email }}</li>
+{% empty %}
+<li>No suppliers.</li>
+{% endfor %}
+</ul>
+</body>
+</html>

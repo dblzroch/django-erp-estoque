@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Purchase Orders</title></head>
+<body>
+<h1>Purchase Orders</h1>
+<ul>
+{% for o in orders %}
+<li>PO #{{ o.id }} - {{ o.supplier.name }} - {{ o.status }} - {{ o.order_date }}</li>
+{% empty %}
+<li>No purchase orders.</li>
+{% endfor %}
+</ul>
+</body>
+</html>

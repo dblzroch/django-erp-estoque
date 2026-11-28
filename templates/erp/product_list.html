@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Products</title></head>
+<body>
+<h1>Products</h1>
+<ul>
+{% for p in products %}
+<li>{{ p.name }} ({{ p.sku }}) - Stock: {{ p.stock_quantity }}{% if p.is_low_stock %} ⚠️ LOW{% endif %}</li>
+{% empty %}
+<li>No products.</li>
+{% endfor %}
+</ul>
+</body>
+</html>

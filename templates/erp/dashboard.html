@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>ERP Dashboard</title></head>
+<body>
+<h1>ERP Dashboard</h1>
+<h2>Low Stock Alerts</h2>
+<ul>
+{% for p in low_stock %}
+<li>{{ p.name }} - Stock: {{ p.stock_quantity }} (min: {{ p.min_stock }})</li>
+{% empty %}
+<li>No low stock alerts.</li>
+{% endfor %}
+</ul>
+<h2>Recent Movements</h2>
+<ul>
+{% for m in recent_movements %}
+<li>{{ m.created_at }} - {{ m.product.name }} - {{ m.movement_type }} - {{ m.quantity }}</li>
+{% empty %}
+<li>No movements.</li>
+{% endfor %}
+</ul>
+</body>
+</html>
